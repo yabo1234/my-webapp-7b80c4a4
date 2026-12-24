@@ -2,3 +2,4 @@ Flask
 gunicorn
 azure-identity
 azure-data-tables
+fix python dependecies
