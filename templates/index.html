@@ -355,9 +355,8 @@ document.getElementById("rfqForm").addEventListener(
 
         event.preventDefault();
 
-        const form = this;
         const message = document.getElementById("rfqMessage");
-        const button = form.querySelector('button[type="submit"]');
+        const button = this.querySelector('button[type="submit"]');
 
         const rfq = {
             buyer_name: document.getElementById("buyerName").value.trim(),
@@ -367,7 +366,7 @@ document.getElementById("rfqForm").addEventListener(
         };
 
         button.disabled = true;
-        message.textContent = "Submitting your quotation request...";
+        message.textContent = "Submitting your request...";
 
         try {
             const response = await fetch("/api/rfq", {
@@ -380,25 +379,15 @@ document.getElementById("rfqForm").addEventListener(
 
             const result = await response.json();
 
+            message.textContent = result.message;
+
             if (response.ok && result.success) {
-                message.textContent =
-                    "Success! Your RFQ has been received. Reference: " +
-                    result.rfq_id;
-
-                message.style.color = "green";
-                form.reset();
-            } else {
-                message.textContent =
-                    result.message || "Unable to submit your RFQ.";
-
-                message.style.color = "red";
+                this.reset();
             }
 
         } catch (error) {
             message.textContent =
-                "Unable to connect to the RFQ service. Please try again.";
-
-            message.style.color = "red";
+                "Unable to submit your request. Please try again.";
         } finally {
             button.disabled = false;
         }
