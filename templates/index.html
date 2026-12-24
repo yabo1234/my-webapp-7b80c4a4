@@ -1,28 +1,354 @@
-<!doctype html>
-<!-- Copyright (c) Microsoft Corporation. Licensed under the MIT License. -->
+ <!doctype html>
 <html lang="en">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Azure App Service - Python sample</title>
-    <link rel="stylesheet" href="{{ url_for('static', filename='bootstrap/css/bootstrap.min.css') }}">
+
+    <title>Ethiopian Coffee B2B Marketplace</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='bootstrap/css/bootstrap.min.css') }}">
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f8f6f1;
+            color: #292929;
+        }
+
+        .navbar {
+            background: #263b2b;
+        }
+
+        .navbar-brand {
+            color: white;
+            font-weight: bold;
+        }
+
+        .hero {
+            background: linear-gradient(135deg, #263b2b, #6b4423);
+            color: white;
+            padding: 85px 20px;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            font-weight: bold;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin: 25px 0;
+        }
+
+        .btn-coffee {
+            background: #d4a056;
+            color: #1c261d;
+            font-weight: bold;
+            padding: 12px 25px;
+            border: none;
+        }
+
+        .btn-coffee:hover {
+            background: #edbb70;
+        }
+
+        .section {
+            padding: 65px 20px;
+        }
+
+        .card {
+            border: none;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+            height: 100%;
+        }
+
+        .card-body {
+            padding: 30px;
+        }
+
+        .section-title {
+            color: #263b2b;
+            font-weight: bold;
+            margin-bottom: 35px;
+        }
+
+        footer {
+            background: #263b2b;
+            color: white;
+            padding: 30px 20px;
+            text-align: center;
+        }
+    </style>
 </head>
+
 <body>
-    <main>
-        <div class="px-4 py-3 my-2 text-center">
-            <h1 class="display-6 fw-bold text-primary">Welcome to Azure App Service</h1>
-        </div>
-        <form method="post" action="{{url_for('hello')}}">
-            <div class="col-md-6 mx-auto text-center">
-                <label for="name" class="form-label fw-bold fs-5">Could you please tell me your name?</label>
-                <div class="d-grid gap-2 d-sm-flex justify-content-sm-center align-items-center my-1">
-                    <input type="text" class="form-control" id="name" name="name" style="max-width: 256px;">
-                </div>
-                <div class="d-grid gap-2 d-sm-flex justify-content-sm-center my-2">
-                    <button type="submit" class="btn btn-primary btn-lg px-4 gap-3">Say Hello</button>
+
+<!-- NAVIGATION -->
+<nav class="navbar navbar-dark">
+    <div class="container">
+        <a class="navbar-brand" href="/">
+            ☕ Ethiopian Coffee B2B
+        </a>
+        <a class="btn btn-outline-light" href="#rfq">
+            Request a Quote
+        </a>
+    </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+    <div class="container">
+
+        <h1>Ethiopian Coffee B2B Marketplace</h1>
+
+        <p>
+            Connecting Ethiopian Coffee Exporters
+            with International Buyers
+        </p>
+
+        <a href="#coffee" class="btn btn-coffee">
+            Explore Ethiopian Coffee
+        </a>
+
+        <a href="#rfq" class="btn btn-outline-light ms-2">
+            Request a Quotation
+        </a>
+
+    </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="section">
+    <div class="container text-center">
+
+        <h2 class="section-title">How Our Marketplace Works</h2>
+
+        <div class="row g-4">
+
+            <div class="col-md-4">
+                <div class="card">
+                    <div class="card-body">
+                        <h3>1. Submit an RFQ</h3>
+                        <p>
+                            Tell us your coffee requirements,
+                            quantity and preferred origin.
+                        </p>
+                    </div>
                 </div>
             </div>
-        </form>
-    </main>
+
+            <div class="col-md-4">
+                <div class="card">
+                    <div class="card-body">
+                        <h3>2. Supplier Matching</h3>
+                        <p>
+                            We review your requirements
+                            and identify potential exporters.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="card">
+                    <div class="card-body">
+                        <h3>3. Compare Quotations</h3>
+                        <p>
+                            Review supplier offers
+                            before making purchasing decisions.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- COFFEE CATALOGUE -->
+<section id="coffee" class="section bg-white">
+    <div class="container text-center">
+
+        <h2 class="section-title">Explore Ethiopian Coffee</h2>
+
+        <div class="row g-4">
+
+            <div class="col-md-4">
+                <div class="card">
+                    <div class="card-body">
+                        <h3>Sidama</h3>
+                        <p>
+                            Explore coffee sourcing opportunities
+                            from the Sidama region.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="card">
+                    <div class="card-body">
+                        <h3>Yirgacheffe</h3>
+                        <p>
+                            Discover sourcing opportunities
+                            for Yirgacheffe coffee.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="card">
+                    <div class="card-body">
+                        <h3>Jimma</h3>
+                        <p>
+                            Explore potential coffee suppliers
+                            from the Jimma area.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- RFQ -->
+<section id="rfq" class="section">
+    <div class="container">
+
+        <h2 class="section-title text-center">
+            Request a Coffee Quotation
+        </h2>
+
+        <div class="row justify-content-center">
+            <div class="col-md-8">
+
+                <div class="card">
+                    <div class="card-body">
+
+                        <p class="text-muted">
+                            RFQ form preview. Submission functionality
+                            will be enabled in the next development phase.
+                        </p>
+
+                        <form id="rfqForm">
+
+                            <div class="mb-3">
+                                <label for="buyerName" class="form-label">
+                                    Buyer Name
+                                </label>
+                                <input type="text"
+                                       id="buyerName"
+                                       class="form-control"
+                                       required>
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="buyerEmail" class="form-label">
+                                    Email Address
+                                </label>
+                                <input type="email"
+                                       id="buyerEmail"
+                                       class="form-control"
+                                       required>
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="coffeeOrigin" class="form-label">
+                                    Coffee Origin
+                                </label>
+
+                                <select id="coffeeOrigin"
+                                        class="form-select"
+                                        required>
+                                    <option value="">Select origin</option>
+                                    <option>Sidama</option>
+                                    <option>Yirgacheffe</option>
+                                    <option>Jimma</option>
+                                    <option>Other</option>
+                                </select>
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="quantity" class="form-label">
+                                    Quantity (kg)
+                                </label>
+                                <input type="number"
+                                       id="quantity"
+                                       class="form-control"
+                                       min="1"
+                                       required>
+                            </div>
+
+                            <button type="submit"
+                                    class="btn btn-coffee">
+                                Preview RFQ
+                            </button>
+
+                            <p id="rfqMessage"
+                               class="mt-3"
+                               role="status"
+                               aria-live="polite"></p>
+
+                        </form>
+
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- AI ASSISTANT -->
+<section class="section bg-white">
+    <div class="container text-center">
+
+        <h2 class="section-title">AI Coffee Assistant</h2>
+
+        <p>
+            Our planned AI assistant will help buyers
+            understand Ethiopian coffee sourcing,
+            prepare RFQs and explore supplier options.
+        </p>
+
+        <p class="text-muted">
+            AI integration coming in a future development phase.
+        </p>
+
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+    <div class="container">
+
+        <h4>Ethiopian Coffee B2B Marketplace</h4>
+
+        <p>
+            Connecting Ethiopian Coffee Exporters
+            with Global Buyers
+        </p>
+
+        <p>
+            &copy; 2026 Ethiopian Coffee B2B Marketplace
+        </p>
+
+    </div>
+</footer>
+
+<script>
+document.getElementById("rfqForm").addEventListener("submit", function(event) {
+    event.preventDefault();
+
+    document.getElementById("rfqMessage").textContent =
+        "RFQ preview completed. Your request has not been submitted or saved.";
+});
+</script>
+
 </body>
 </html>
