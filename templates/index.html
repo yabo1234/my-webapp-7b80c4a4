@@ -230,10 +230,10 @@
                 <div class="card">
                     <div class="card-body">
 
-                        <p class="text-muted">
-                            RFQ form preview. Submission functionality
-                            will be enabled in the next development phase.
-                        </p>
+                       <p class="text-muted">
+    Complete the form below to request a quotation
+    for Ethiopian coffee.
+</p>
 
                         <form id="rfqForm">
 
@@ -284,10 +284,10 @@
                                        required>
                             </div>
 
-                            <button type="submit"
-                                    class="btn btn-coffee">
-                                Preview RFQ
-                            </button>
+                           <button type="submit"
+        class="btn btn-coffee">
+    Submit RFQ
+</button>
 
                             <p id="rfqMessage"
                                class="mt-3"
@@ -348,6 +348,62 @@ document.getElementById("rfqForm").addEventListener("submit", function(event) {
     document.getElementById("rfqMessage").textContent =
         "RFQ preview completed. Your request has not been submitted or saved.";
 });
+<script>
+document.getElementById("rfqForm").addEventListener(
+    "submit",
+    async function(event) {
+
+        event.preventDefault();
+
+        const form = this;
+        const message = document.getElementById("rfqMessage");
+        const button = form.querySelector('button[type="submit"]');
+
+        const rfq = {
+            buyer_name: document.getElementById("buyerName").value.trim(),
+            email: document.getElementById("buyerEmail").value.trim(),
+            coffee_origin: document.getElementById("coffeeOrigin").value,
+            quantity: document.getElementById("quantity").value
+        };
+
+        button.disabled = true;
+        message.textContent = "Submitting your quotation request...";
+
+        try {
+            const response = await fetch("/api/rfq", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify(rfq)
+            });
+
+            const result = await response.json();
+
+            if (response.ok && result.success) {
+                message.textContent =
+                    "Success! Your RFQ has been received. Reference: " +
+                    result.rfq_id;
+
+                message.style.color = "green";
+                form.reset();
+            } else {
+                message.textContent =
+                    result.message || "Unable to submit your RFQ.";
+
+                message.style.color = "red";
+            }
+
+        } catch (error) {
+            message.textContent =
+                "Unable to connect to the RFQ service. Please try again.";
+
+            message.style.color = "red";
+        } finally {
+            button.disabled = false;
+        }
+    }
+);
 </script>
 
 </body>
