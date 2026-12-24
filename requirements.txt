@@ -1,2 +1,4 @@
+Flask
+gunicorn
 azure-identity
 azure-data-tables
