@@ -52,8 +52,8 @@ def hello():
 
     if name:
         return render_template("hello.html", name=name)
-
-    return redirect(url_for("index"))
+if __name__ == "__main__":
+    app.run()
 
 
 @app.route("/api/rfq", methods=["POST"])
