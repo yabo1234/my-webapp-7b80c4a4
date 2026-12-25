@@ -23,12 +23,19 @@ from azure.data.tables import TableClient
 
 app = Flask(__name__)
 
-STORAGE_ENDPOINT = os.environ.get(
-    "AZURE_TABLE_ENDPOINT",
-    "https://coffeeb2bstorage.table.core.windows.net"
+STORAGE_ACCOUNT_NAME = os.environ.get(
+    "AZURE_STORAGE_ACCOUNT_NAME",
+    "coffeeb2brfqstore2026"
 )
 
-TABLE_NAME = "coffeeRFQs"
+STORAGE_ENDPOINT = (
+    f"https://{STORAGE_ACCOUNT_NAME}.table.core.windows.net"
+)
+
+TABLE_NAME = os.environ.get(
+    "AZURE_STORAGE_TABLE_NAME",
+    "CoffeeRFQs"
+)
 
 
 def get_table_client():
