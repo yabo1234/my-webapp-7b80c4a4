@@ -20,23 +20,24 @@ from flask import (
 
 from azure.identity import DefaultAzureCredential
 from azure.data.tables import TableClient
+from azure.ai.projects import AIProjectClient
 
 app = Flask(__name__)
+# Microsoft Foundry AI Agent Configuration
+
+AZURE_AI_PROJECT_ENDPOINT = os.environ.get(
+    "AZURE_AI_PROJECT_ENDPOINT"
+)
+
+AZURE_AI_AGENT_NAME = "newcoffeeb2b"
 
 STORAGE_ACCOUNT_NAME = os.environ.get(
     "AZURE_STORAGE_ACCOUNT_NAME",
     "coffeeb2brfqstore2026"
 )
-
 STORAGE_ENDPOINT = (
     f"https://{STORAGE_ACCOUNT_NAME}.table.core.windows.net"
 )
-
-TABLE_NAME = os.environ.get(
-    "AZURE_STORAGE_TABLE_NAME",
-    "CoffeeRFQs"
-)
-
 
 def get_table_client():
     credential = DefaultAzureCredential()
@@ -61,9 +62,69 @@ def hello():
         return render_template("hello.html", name=name)
 
     return redirect(url_for("index"))
-if __name__ == "__main__":
-    app.run()
+@app.route("/api/chat", methods=["POST"])
+def chat_with_agent():
+    data = request.get_json(silent=True)
 
+    if not isinstance(data, dict):
+        return jsonify({
+            "success": False,
+            "message": "Invalid request."
+        }), 400
+
+    user_message = data.get("message")
+
+    if not isinstance(user_message, str) or not user_message.strip():
+        return jsonify({
+            "success": False,
+            "message": "Please enter a message."
+        }), 400
+
+    user_message = user_message.strip()
+
+    if len(user_message) > 2000:
+        return jsonify({
+            "success": False,
+            "message": "Message is too long."
+        }), 400
+
+    if not AZURE_AI_PROJECT_ENDPOINT:
+        return jsonify({
+            "success": False,
+            "message": "AI assistant is not configured."
+        }), 503
+
+    try:
+        with (
+            DefaultAzureCredential() as credential,
+            AIProjectClient(
+                endpoint=AZURE_AI_PROJECT_ENDPOINT,
+                credential=credential,
+                allow_preview=True
+            ) as project_client
+        ):
+            with project_client.get_openai_client(
+                agent_name=AZURE_AI_AGENT_NAME
+            ) as openai_client:
+                response = openai_client.responses.create(
+                    input=user_message
+                )
+
+                answer = response.output_text
+
+        return jsonify({
+            "success": True,
+            "reply": answer
+        }), 200
+
+    except Exception:
+        logging.exception("AI chat request failed")
+
+        return jsonify({
+            "success": False,
+            "message": "The AI assistant is temporarily unavailable."
+        }), 503
+ 
 @app.route("/api/rfq", methods=["POST"])
 def submit_rfq():
 
