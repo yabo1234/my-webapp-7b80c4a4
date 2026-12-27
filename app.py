@@ -39,6 +39,12 @@ STORAGE_ENDPOINT = (
     f"https://{STORAGE_ACCOUNT_NAME}.table.core.windows.net"
 )
 
+TABLE_NAME = os.environ.get(
+    "AZURE_STORAGE_TABLE_NAME",
+    "CoffeeRFQs"
+)
+table_name=TABLE_NAME,
+
 def get_table_client():
     credential = DefaultAzureCredential()
 
