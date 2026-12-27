@@ -305,24 +305,84 @@
 </section>
 
 <!-- AI ASSISTANT -->
-<section class="section bg-white">
-    <div class="container text-center">
+<section id="ai-assistant" class="section bg-white">
+    <div class="container">
 
-        <h2 class="section-title">AI Coffee Assistant</h2>
+        <h2 class="section-title text-center">
+            AI Coffee Assistant
+        </h2>
 
-        <p>
-            Our planned AI assistant will help buyers
-            understand Ethiopian coffee sourcing,
-            prepare RFQs and explore supplier options.
+        <p class="text-center text-muted">
+            Ask questions about Ethiopian coffee sourcing,
+            explore your requirements and prepare RFQ drafts.
         </p>
 
-        <p class="text-muted">
-            AI integration coming in a future development phase.
-        </p>
+        <div class="row justify-content-center">
+            <div class="col-md-8">
+
+                <div class="card">
+                    <div class="card-body">
+
+                        <div id="chatMessages"
+                             role="log"
+                             aria-live="polite"
+                             aria-label="AI conversation"
+                             style="height:300px;
+                                    overflow-y:auto;
+                                    padding:15px;
+                                    background:#f8f6f1;
+                                    border-radius:8px;
+                                    margin-bottom:20px;">
+
+                            <p>
+                                <strong>AI Coffee Assistant:</strong>
+                                Hello! How can I help you source
+                                Ethiopian coffee today?
+                            </p>
+
+                        </div>
+
+                        <form id="chatForm">
+
+                            <label for="chatInput"
+                                   class="form-label">
+                                Your message
+                            </label>
+
+                            <textarea id="chatInput"
+                                      class="form-control"
+                                      rows="3"
+                                      maxlength="2000"
+                                      required
+                                      placeholder="Ask about Ethiopian coffee..."></textarea>
+
+                            <button type="submit"
+                                    id="chatSendButton"
+                                    class="btn btn-coffee mt-3">
+                                Send Message
+                            </button>
+
+                            <p id="chatStatus"
+                               class="mt-3"
+                               role="status"
+                               aria-live="polite"></p>
+
+                        </form>
+
+                    </div>
+                </div>
+
+                <p class="text-center text-muted mt-3">
+                    AI-generated information may be inaccurate.
+                    All supplier communications require
+                    human review and approval.
+                </p>
+
+            </div>
+        </div>
 
     </div>
 </section>
-
 <!-- FOOTER -->
 <footer>
     <div class="container">
@@ -387,6 +447,76 @@ document.getElementById("rfqForm").addEventListener(
     }
 );
 </script>
+<script>
+document.getElementById("chatForm").addEventListener(
+    "submit",
+    async function(event) {
+        event.preventDefault();
 
+        const input = document.getElementById("chatInput");
+        const messages = document.getElementById("chatMessages");
+        const status = document.getElementById("chatStatus");
+        const button = document.getElementById("chatSendButton");
+
+        const userMessage = input.value.trim();
+
+        if (!userMessage) {
+            status.textContent = "Please enter a message.";
+            return;
+        }
+
+        const userParagraph = document.createElement("p");
+        const userLabel = document.createElement("strong");
+        userLabel.textContent = "You: ";
+        userParagraph.appendChild(userLabel);
+        userParagraph.appendChild(
+            document.createTextNode(userMessage)
+        );
+        messages.appendChild(userParagraph);
+
+        button.disabled = true;
+        status.textContent = "AI assistant is thinking...";
+
+        try {
+            const response = await fetch("/api/chat", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    message: userMessage
+                })
+            });
+
+            const result = await response.json();
+
+            if (!response.ok || !result.success) {
+                throw new Error(
+                    result.message || "Unable to get a response."
+                );
+            }
+
+            const aiParagraph = document.createElement("p");
+            const aiLabel = document.createElement("strong");
+            aiLabel.textContent = "AI Coffee Assistant: ";
+            aiParagraph.appendChild(aiLabel);
+            aiParagraph.appendChild(
+                document.createTextNode(result.reply)
+            );
+            messages.appendChild(aiParagraph);
+
+            input.value = "";
+            status.textContent = "";
+
+        } catch (error) {
+            status.textContent =
+                error.message || "The AI assistant is unavailable.";
+        } finally {
+            button.disabled = false;
+            messages.scrollTop = messages.scrollHeight;
+        }
+    }
+);
+</script>
 </body>
 </html>
