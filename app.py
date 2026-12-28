@@ -58,7 +58,10 @@ def get_table_client():
 @app.route("/")
 def index():
     return render_template("index.html")
-
+# Supplier Registration Page
+@app.route("/suppliers/register", methods=["GET"])
+def supplier_registration():
+    return render_template("suppliers.html")
 
 @app.route("/hello", methods=["POST"])
 def hello():
