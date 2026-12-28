@@ -21,8 +21,16 @@ from flask import (
 from azure.identity import DefaultAzureCredential
 from azure.data.tables import TableClient
 from azure.ai.projects import AIProjectClient
+from flask_limiter import Limiter
+from flask_limiter.util import get_remote_address
 
 app = Flask(__name__)
+limiter = Limiter(
+    key_func=get_remote_address,
+    app=app,
+    default_limits=[],
+    storage_uri="memory://"
+)
 # Limit incoming request bodies to 16 KB
 app.config["MAX_CONTENT_LENGTH"] = 16 * 1024
 # Microsoft Foundry AI Agent Configuration
@@ -73,6 +81,7 @@ def index():
 # Supplier Registration Page
 @app.route("/suppliers/register", methods=["GET"])
 def supplier_registration():
+  @limiter.limit("5 per hour")  
     return render_template("suppliers.html")
 
 @app.route("/hello", methods=["POST"])
