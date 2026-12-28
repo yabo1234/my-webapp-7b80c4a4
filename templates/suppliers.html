@@ -176,7 +176,7 @@ and understand that my information will be reviewed.
 
 </main>
 
- 
+ <script>
 const form = document.getElementById("supplierForm");
 const message = document.getElementById("message");
 
@@ -232,7 +232,6 @@ form.addEventListener("submit", async function(event) {
             ". Your application is pending review.";
 
         form.reset();
-
     } catch (error) {
         message.textContent =
             "Unable to submit registration: " + error.message;
