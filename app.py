@@ -241,7 +241,179 @@ def submit_rfq():
         "rfq_id": rfq_id,
         "message": "Your coffee quotation request has been received."
     }), 201
+# Supplier Registration API
+@app.route("/api/suppliers/register", methods=["POST"])
+def register_supplier():
 
+    data = request.get_json(silent=True)
+
+    if not isinstance(data, dict):
+        return jsonify({
+            "success": False,
+            "message": "Invalid registration request."
+        }), 400
+
+    required_fields = [
+        "company",
+        "contact",
+        "email",
+        "phone",
+        "location",
+        "origin",
+        "process"
+    ]
+
+    for field in required_fields:
+        value = data.get(field)
+
+        if not isinstance(value, str) or not value.strip():
+            return jsonify({
+                "success": False,
+                "message": f"Please complete {field}."
+            }), 400
+
+    if data.get("consent") is not True:
+        return jsonify({
+            "success": False,
+            "message": "Consent is required."
+        }), 400
+
+    limits = {
+        "company": 150,
+        "contact": 120,
+        "email": 254,
+        "phone": 40,
+        "location": 150,
+        "licence": 100,
+        "origin": 80,
+        "process": 80,
+        "grade": 100,
+        "certifications": 1000,
+        "destinations": 1000,
+        "details": 2000
+    }
+
+    cleaned = {}
+
+    for field, maximum in limits.items():
+        value = data.get(field, "")
+
+        if not isinstance(value, str):
+            return jsonify({
+                "success": False,
+                "message": f"Invalid {field}."
+            }), 400
+
+        value = value.strip()
+
+        if len(value) > maximum:
+            return jsonify({
+                "success": False,
+                "message": f"{field} is too long."
+            }), 400
+
+        cleaned[field] = value
+
+    if not re.fullmatch(
+        r"[^@\s]+@[^@\s]+\.[^@\s]+",
+        cleaned["email"]
+    ):
+        return jsonify({
+            "success": False,
+            "message": "Invalid email address."
+        }), 400
+
+    if cleaned["origin"] not in {
+        "Sidama", "Yirgacheffe", "Guji",
+        "Jimma", "Harar", "Limu", "Other"
+    }:
+        return jsonify({
+            "success": False,
+            "message": "Invalid coffee origin."
+        }), 400
+
+    if cleaned["process"] not in {
+        "Washed", "Natural", "Honey",
+        "Multiple methods"
+    }:
+        return jsonify({
+            "success": False,
+            "message": "Invalid processing method."
+        }), 400
+
+    quantities = {}
+
+    for field in ("quantity", "minimum"):
+        raw = data.get(field)
+
+        if raw is None or raw == "":
+            quantities[field] = ""
+            continue
+
+        try:
+            amount = Decimal(str(raw))
+        except (InvalidOperation, TypeError, ValueError):
+            return jsonify({
+                "success": False,
+                "message": f"Invalid {field}."
+            }), 400
+
+        if (
+            not amount.is_finite()
+            or amount < 0
+            or amount > 100000000
+        ):
+            return jsonify({
+                "success": False,
+                "message": f"Invalid {field} quantity."
+            }), 400
+
+        quantities[field] = str(amount)
+
+    supplier_id = str(uuid.uuid4())
+
+    entity = {
+        "PartitionKey": "Supplier",
+        "RowKey": supplier_id,
+        "CompanyName": cleaned["company"],
+        "ContactPerson": cleaned["contact"],
+        "Email": cleaned["email"],
+        "Phone": cleaned["phone"],
+        "Location": cleaned["location"],
+        "ExportLicence": cleaned["licence"],
+        "CoffeeOrigin": cleaned["origin"],
+        "ProcessingMethod": cleaned["process"],
+        "CoffeeGrade": cleaned["grade"],
+        "AvailableQuantityKg": quantities["quantity"],
+        "MinimumOrderKg": quantities["minimum"],
+        "Certifications": cleaned["certifications"],
+        "ExportDestinations": cleaned["destinations"],
+        "AdditionalDetails": cleaned["details"],
+        "Status": "Pending Review",
+        "CreatedAt": datetime.now(
+            timezone.utc
+        ).isoformat()
+    }
+
+    try:
+        client = get_suppliers_table_client()
+
+        with client:
+            client.create_entity(entity=entity)
+
+    except Exception:
+        logging.exception("Failed to save supplier registration")
+
+        return jsonify({
+            "success": False,
+            "message": "Registration could not be saved. Please try later."
+        }), 503
+
+    return jsonify({
+        "success": True,
+        "supplier_id": supplier_id,
+        "message": "Registration received. Pending administrator review."
+    }), 201
 
 if __name__ == "__main__":
     app.run()
