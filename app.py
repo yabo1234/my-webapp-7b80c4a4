@@ -81,8 +81,8 @@ def index():
 # Supplier Registration Page
 @app.route("/suppliers/register", methods=["GET"])
 def supplier_registration():
-  @limiter.limit("5 per hour")  
     return render_template("suppliers.html")
+
 
 @app.route("/hello", methods=["POST"])
 def hello():
