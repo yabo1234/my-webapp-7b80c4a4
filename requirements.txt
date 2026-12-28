@@ -4,3 +4,4 @@ azure-identity
 azure-data-tables 
 azure-ai-projects>=2.1.0
 Flask-Limiter>=4.1,<5
+Flask-Limiter==4.1.1
