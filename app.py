@@ -23,6 +23,8 @@ from azure.data.tables import TableClient
 from azure.ai.projects import AIProjectClient
 
 app = Flask(__name__)
+# Limit incoming request bodies to 16 KB
+app.config["MAX_CONTENT_LENGTH"] = 16 * 1024
 # Microsoft Foundry AI Agent Configuration
 
 AZURE_AI_PROJECT_ENDPOINT = os.environ.get(
