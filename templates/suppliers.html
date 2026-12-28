@@ -185,6 +185,73 @@ document.getElementById("supplierForm")
     "Form validation successful. This is a preview only. " +
     "Your application has not been submitted or saved.";
 });
+
+<script>
+const form = document.getElementById("supplierForm");
+const message = document.getElementById("message");
+
+// Keep preview mode enabled until testing is complete.
+const PREVIEW_MODE = true;
+
+form.addEventListener("submit", async function(event) {
+    event.preventDefault();
+
+    if (!form.reportValidity()) {
+        return;
+    }
+
+    message.textContent = "";
+
+    const formData = new FormData(form);
+    const data = Object.fromEntries(formData.entries());
+
+    data.consent =
+        document.getElementById("consent").checked;
+
+    if (PREVIEW_MODE) {
+        message.textContent =
+            "Form validation successful. Preview mode is active. " +
+            "Your registration has not been submitted or saved.";
+        return;
+    }
+
+    const button = form.querySelector('button[type="submit"]');
+    button.disabled = true;
+    button.textContent = "Submitting...";
+
+    try {
+        const response = await fetch("/api/suppliers/register", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify(data)
+        });
+
+        const result = await response.json();
+
+        if (!response.ok || !result.success) {
+            throw new Error(
+                result.message || "Registration failed."
+            );
+        }
+
+        message.textContent =
+            "Registration received. Reference: " +
+            result.supplier_id +
+            ". Your application is pending review.";
+
+        form.reset();
+
+    } catch (error) {
+        message.textContent =
+            "Unable to submit registration: " + error.message;
+
+    } finally {
+        button.disabled = false;
+        button.textContent = "Preview Registration";
+    }
+});
 </script>
 
 </body>
