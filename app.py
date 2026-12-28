@@ -61,7 +61,21 @@ def get_table_client():
     return TableClient(
         endpoint=STORAGE_ENDPOINT,
         table_name=TABLE_NAME,
+        cr# Supplier Registration Storage
+SUPPLIERS_TABLE_NAME = os.environ.get(
+    "AZURE_SUPPLIERS_TABLE_NAME",
+    "CoffeeSuppliers"
+)
+
+def get_suppliers_table_client():
+    credential = DefaultAzureCredential()
+
+    return TableClient(
+        endpoint=STORAGE_ENDPOINT,
+        table_name=SUPPLIERS_TABLE_NAME,
         credential=credential
+    )edential=credential
+        
     )
 # Azure Table Storage connection for suppliers
 SUPPLIERS_TABLE_NAME = "CoffeeSuppliers"
