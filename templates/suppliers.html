@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Supplier Registration | NewCoffeeB2B</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+  font-family: Arial, sans-serif;
+  background: #f4f7f4;
+  margin: 0;
+  color: #24352a;
+}
+
+header {
+  background: #185c37;
+  color: white;
+  padding: 28px 20px;
+  text-align: center;
+}
+
+.container {
+  max-width: 750px;
+  margin: 30px auto;
+  padding: 25px;
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 3px 12px #00000015;
+}
+
+h2 { color: #185c37; }
+
+label {
+  display: block;
+  margin-top: 16px;
+  font-weight: bold;
+}
+
+input, select, textarea {
+  width: 100%;
+  padding: 12px;
+  margin-top: 6px;
+  border: 1px solid #bbb;
+  border-radius: 6px;
+  font: inherit;
+}
+
+button {
+  background: #185c37;
+  color: white;
+  padding: 14px;
+  border: none;
+  border-radius: 6px;
+  width: 100%;
+  margin-top: 24px;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+button:hover { background: #104529; }
+
+.notice {
+  background: #fff5dd;
+  padding: 12px;
+  border-radius: 6px;
+}
+
+@media(max-width: 600px) {
+  .container { margin: 12px; padding: 18px; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>NewCoffeeB2B</h1>
+  <p>Become a Verified Ethiopian Coffee Supplier</p>
+</header>
+
+<main class="container">
+
+<h2>Supplier Registration</h2>
+
+<p>
+Join our Ethiopian coffee B2B marketplace
+and connect with potential international buyers.
+</p>
+
+<p class="notice">
+Registration preview only. Applications are not yet
+submitted or stored. Verification is subject to
+administrator review.
+</p>
+
+<form id="supplierForm">
+
+<label for="company">Company Name *</label>
+<input id="company" name="company" required maxlength="150">
+
+<label for="contact">Contact Person *</label>
+<input id="contact" name="contact" required maxlength="120">
+
+<label for="email">Business Email *</label>
+<input id="email" name="email" type="email" required>
+
+<label for="phone">Telephone *</label>
+<input id="phone" name="phone" type="tel" required>
+
+<label for="location">Company Location *</label>
+<input id="location" name="location" required>
+
+<label for="licence">Export Licence Number</label>
+<input id="licence" name="licence">
+
+<label for="origin">Coffee Origin *</label>
+<select id="origin" name="origin" required>
+<option value="">Select origin</option>
+<option>Sidama</option>
+<option>Yirgacheffe</option>
+<option>Guji</option>
+<option>Jimma</option>
+<option>Harar</option>
+<option>Limu</option>
+<option>Other</option>
+</select>
+
+<label for="process">Processing Method *</label>
+<select id="process" name="process" required>
+<option value="">Select method</option>
+<option>Washed</option>
+<option>Natural</option>
+<option>Honey</option>
+<option>Multiple methods</option>
+</select>
+
+<label for="grade">Coffee Grade</label>
+<input id="grade" name="grade"
+placeholder="e.g. Grade 1, Grade 2">
+
+<label for="quantity">Available Quantity (kg)</label>
+<input id="quantity" name="quantity"
+type="number" min="0" step="any">
+
+<label for="minimum">Minimum Order Quantity (kg)</label>
+<input id="minimum" name="minimum"
+type="number" min="0" step="any">
+
+<label for="certifications">Certifications</label>
+<textarea id="certifications" name="certifications"
+rows="3" placeholder="List applicable certifications"></textarea>
+
+<label for="destinations">Export Destinations</label>
+<textarea id="destinations" name="destinations"
+rows="3"></textarea>
+
+<label for="details">Additional Information</label>
+<textarea id="details" name="details"
+rows="4"></textarea>
+
+<label>
+<input type="checkbox" id="consent" required
+style="width:auto">
+I agree to be contacted about my supplier application
+and understand that my information will be reviewed.
+</label>
+
+<button type="submit">Preview Registration</button>
+
+</form>
+
+<p id="message" role="status" aria-live="polite"></p>
+
+</main>
+
+<script>
+document.getElementById("supplierForm")
+.addEventListener("submit", function(event) {
+  event.preventDefault();
+
+  document.getElementById("message").textContent =
+    "Form validation successful. This is a preview only. " +
+    "Your application has not been submitted or saved.";
+});
+</script>
+
+</body>
+</html>
